@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Chello 💜</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #fff; background: radial-gradient(circle at top, #6d42a8 0%, #29163f 45%, #100b19 100%);
+    overflow-x: hidden;
+  }
+  .hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .heart { position: absolute; animation: float 8s linear infinite; opacity: .25; font-size: 22px; }
+  @keyframes float { from { transform: translateY(110vh) rotate(0); } to { transform: translateY(-15vh) rotate(25deg); } }
+  .wrap { width: min(92%, 560px); margin: auto; padding: 42px 0 60px; position: relative; z-index: 2; }
+  .card {
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(14px); border-radius: 28px; padding: 28px 22px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  }
+  .tiny { text-align:center; letter-spacing: 2px; text-transform: uppercase; font-size: 11px; opacity: .7; }
+  h1 { text-align:center; margin: 8px 0; font-size: 42px; }
+  .intro { text-align:center; line-height:1.65; opacity:.9; font-size:16px; }
+  .buttons { display:grid; gap:12px; margin-top:24px; }
+  button {
+    width:100%; border:0; border-radius:18px; padding:17px; color:#fff;
+    background: rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.15);
+    font-size:16px; text-align:left; cursor:pointer; transition:.2s;
+  }
+  button:hover { transform: translateY(-2px); background: rgba(255,255,255,.19); }
+  .response {
+    display:none; margin-top:16px; padding:18px; border-radius:18px;
+    background: rgba(255,255,255,.09); line-height:1.65; animation: pop .25s ease;
+  }
+  @keyframes pop { from { opacity:0; transform:scale(.97); } to { opacity:1; transform:scale(1); } }
+  .note { margin-top:24px; text-align:center; font-size:14px; line-height:1.6; opacity:.72; }
+  .signature { margin-top:28px; text-align:center; font-size:15px; }
+  .footer { text-align:center; margin-top:18px; font-size:12px; opacity:.45; }
+</style>
+</head>
+<body>
+<div class="hearts">
+  <span class="heart" style="left:8%;animation-delay:0s">💜</span>
+  <span class="heart" style="left:28%;animation-delay:2s">♡</span>
+  <span class="heart" style="left:52%;animation-delay:4s">💜</span>
+  <span class="heart" style="left:78%;animation-delay:1s">♡</span>
+  <span class="heart" style="left:92%;animation-delay:5s">💜</span>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="tiny">a tiny corner of the internet</div>
+    <h1>For Chello 💜</h1>
+    <p class="intro">
+      Hey Brindda,<br>
+      I know you're not feeling your best right now.
+      Since I can't be there to annoy you, hug you, or bring you chocolate myself,
+      I made you this little thing instead. 🥺
+    </p>
+
+    <div class="buttons">
+      <button onclick="show('hug')">🫂 I need a hug</button>
+      <button onclick="show('snacks')">🍫 I want chocolate & ice cream</button>
+      <button onclick="show('complain')">😭 I need to complain</button>
+      <button onclick="show('miss')">💜 I miss you</button>
+      <button onclick="show('nasi')">🍚 I want nasi lemak</button>
+    </div>
+
+    <div id="response" class="response"></div>
+
+    <p class="note">
+      You don't have to reply to me. You don't have to be cheerful.
+      You can just rest, complain, sleep, eat, or do absolutely nothing.
+      I'll still be here. ❤️
+    </p>
+
+    <div class="signature">Made with love for my Chello 💜</div>
+  </div>
+  <div class="footer">distance: annoying · love: unlimited</div>
+</div>
+
+<script>
+function show(type) {
+  const messages = {
+    hug: "Come here, Chello. 🫂 Imagine I'm giving you the biggest, warmest hug right now and refusing to let go for a while. You don't have to say anything. Just stay here with me for a bit. 💜",
+    snacks: "Emergency chocolate & ice cream protocol activated. 🍫🍦 If I were there, I'd show up with your favourite chocolate and ice cream and tell you that today has absolutely zero calorie-counting rules. 😭💜",
+    complain: "YES. COMPLAIN. 😭 You are officially allowed to rant about everything. Your cramps, your mood, the universe, me — whatever. I'll listen. No fixing, no judging. Just talk to me.",
+    miss: "I miss you too, Chello. 💜 Being far away from you right now genuinely sucks. If I could teleport over there for five minutes just to hold you and make sure you're okay, I would.",
+    nasi: "Okay, important question: nasi lemak? 🍚😭 Because if chocolate and ice cream aren't enough, I am fully prepared to declare a nasi lemak emergency."
+  };
+  const box = document.getElementById('response');
+  box.innerHTML = messages[type];
+  box.style.display = 'block';
+  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>
